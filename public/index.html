@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Realtime Chat</title>
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <form id="join-form" class="card join">
+        <h1>Realtime Chat</h1>
+        <label>Name <input id="name" required minlength="2" maxlength="24" autocomplete="nickname" /></label>
+        <label>Room <input id="room" required pattern="[a-zA-Z0-9-]{1,32}" value="general" /></label>
+        <button type="submit">Join</button>
+        <p id="join-error" class="error" role="alert"></p>
+      </form>
+
+      <section id="chat" class="card chat" hidden>
+        <header>
+          <h2 id="room-title"></h2>
+          <span id="status" class="status">connecting…</span>
+        </header>
+        <div class="body">
+          <ol id="messages" class="messages" aria-live="polite"></ol>
+          <aside>
+            <h3>Online</h3>
+            <ul id="users"></ul>
+          </aside>
+        </div>
+        <p id="typing" class="typing"></p>
+        <form id="message-form" class="composer">
+          <input id="message" maxlength="1000" placeholder="Write a message…" autocomplete="off" />
+          <button type="submit">Send</button>
+        </form>
+      </section>
+    </main>
+    <script type="module" src="/app.js"></script>
+  </body>
+</html>
